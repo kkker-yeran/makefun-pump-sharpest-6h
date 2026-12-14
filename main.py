@@ -54,7 +54,7 @@ BUY_SLIP_BPS = 1000
 MAX_EXPOSURE_SOL = 1.10
 MAX_MAIN = 4
 # --- exit parameters ---
-TAKE_PROFIT = 0.38      # exit when close value >= cost * (1 + TAKE_PROFIT)
+TAKE_PROFIT = 0.34      # exit when close value >= cost * (1 + TAKE_PROFIT); tightened to bank sprint gains earlier
 TRAIL_ARM = 0.22        # trailing stop arms once up this much
 TRAIL_DROP = 0.88       # ...then exit below 88% of the peak value ratio
 STOP_LOSS = 0.11        # exit when close value <= cost * (1 - STOP_LOSS)
@@ -66,6 +66,9 @@ WHALE_SELL_FRAC = 0.08  # one sell >= this share of real reserves: leave
 STOP_ENTRIES_AFTER = 88_000
 FLATTEN_AFTER = 94_000
 # --- guardrail pacing ---
+# Guardrail note: probes stay sequential (one live probe max), are skipped
+# when pace is met, and never reuse a coin; no stdout logging here because
+# stdout is the NDJSON wire protocol, so diagnostics must not be printed.
 TARGET_COINS = 28
 PACE_SECS = 10_800      # reach the pace target by ~3h of block time
 PROBE_SOL = 0.015       # >= 0.01 round-trip minimum, with headroom
